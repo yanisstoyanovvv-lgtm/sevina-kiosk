@@ -168,6 +168,7 @@ p{font-size:var(--f,44px);line-height:1.35;font-weight:500;margin-bottom:var(--g
 .sleft{display:flex;gap:16px;align-items:flex-start;min-width:0}
 .srank{font-size:40px;font-weight:800;min-width:64px;color:#FFD54F}
 .sname-blk{min-width:0}.sname-blk b{display:block;font-size:36px;font-weight:800;line-height:1.15}
+.snight .sleft{flex:1 1 auto}.snight .sname-blk b{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
 .stotal{flex:none;font-size:36px;font-weight:800;color:#FFD54F;padding-top:4px}
 .nchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .nchip{font-size:22px;font-weight:600;color:#e6d6ff;background:rgba(0,0,0,.25);border-radius:12px;padding:4px 10px}

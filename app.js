@@ -314,19 +314,36 @@ function ruleText(kind,data){
 function fmtPts(n){return (Math.round((+n||0)*10)/10)+" т."}
 function fmtScore(v){if(v==null||v==="")return "—";var n=+v;return isNaN(n)?"—":String(Math.round(n*10)/10)}
 function fmtPen(v){var n=+v||0;if(!n)return "—";return (n<0?"−":"+")+Math.abs(n)}
+function ymdParts(y,m,d){y=+y;m=+m;d=+d;if(y<100)y+=2000;if(y<1990||y>2100||m<1||m>12||d<1||d>31)return null;return {y:y,m:m,d:d}}
+// Sheets/Excel day 0 is 1899-12-30. 46354 → 2026-11-28. Ignore years and other small numbers.
+function serialParts(n){n=+n;if(!(n>=20000&&n<100000))return null;var dt=new Date(Date.UTC(1899,11,30)+Math.round(n)*86400000);return ymdParts(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate())}
+function parseStandDate(v){
+  if(v==null||v==="")return null;
+  if(typeof v==="number")return serialParts(v);
+  var s=String(v).trim(),m;
+  if(!s)return null;
+  m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);if(m)return ymdParts(m[1],m[2],m[3]);
+  m=/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/.exec(s);if(m)return ymdParts(m[3],m[2],m[1]);
+  m=/Date\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(s);if(m)return ymdParts(m[1],(+m[2])+1,m[3]); // gviz months are 0-based
+  if(/^\d+(?:\.\d+)?$/.test(s))return serialParts(s);
+  return null;
+}
 function fmtSofiaDate(iso){
-  var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||"");
-  if(!m) return iso||"";
-  return parseInt(m[3],10)+" "+BG_MONTHS[parseInt(m[2],10)-1];
+  var p=parseStandDate(iso);
+  if(!p)return iso==null||iso===""?"":String(iso);
+  return p.d+" "+BG_MONTHS[p.m-1];
 }
 function nightTheme(n){
   if(!n) return "";
-  if(n.theme) return String(n.theme).trim();
-  var t=String(n.label||"");
-  t=t.replace(/\(?\s*MEGA\s*1st\s*\)?/ig,"");
-  t=t.replace(/^\s*\d{1,2}(\.\d{1,2}(\.\d{2,4})?|\s+[а-яА-Я]+\.?)?\s*/,"");
-  t=t.replace(/^[\s\-–—·:|,]+/,"").replace(/[\s\-–—·:|,]+$/,"");
-  return t.trim();
+  var raw=n.theme?String(n.theme):String(n.label||"");
+  var m=/\(([^)]*)\)/.exec(raw), inner=m?m[1].replace(/\s+/g," ").trim():"";
+  if(inner){
+    if(/MEGA\s*1st/i.test(inner)||/^GK$/i.test(inner))return "";
+    return inner;
+  }
+  raw=raw.replace(/\(?\s*MEGA\s*1st\s*\)?/ig,"").replace(/^\s*\d{1,2}(\.\d{1,2}(\.\d{2,4})?|\s+[а-яА-Я]+\.?)?\s*/,"").replace(/^[\s\-–—·:|,()]+/,"").replace(/[\s\-–—·:|,()]+$/,"").trim();
+  if(!raw||/^Тематичен\s*\d+$/.test(raw)||/^тематичен\s*\d+$/.test(raw))return "";
+  return raw;
 }
 function fmtNightTitle(n){
   if(!n) return "Вечер";
