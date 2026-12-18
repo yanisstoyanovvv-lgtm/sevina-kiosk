@@ -78,9 +78,14 @@ p{font-size:var(--f,44px);line-height:1.35;font-weight:500;margin-bottom:var(--g
 .seven .hsub{font-size:36px;margin-top:6px}
 .seven .btn{padding:28px 36px;margin-bottom:20px;font-size:48px}
 .seven .btn:last-child{margin-bottom:0}
+.seven #btn-programa{font-size:42px;line-height:57px;white-space:nowrap}
 #chastni h1{font-size:62px;margin-bottom:28px;white-space:nowrap}
-#chastni .lead{font-weight:700}
-#chastni .cta{font-weight:800;color:#FFE98A;margin-bottom:0}
+#chastni .lead,#programa .lead{font-weight:700}
+#chastni .cta,#programa .cta{font-weight:800;color:#FFE98A;margin-bottom:0}
+#programa h1{font-size:72px;line-height:1.12;margin-bottom:36px}
+#programa .prow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;padding:32px 24px;background:rgba(0,0,0,.22);border-left:12px solid #FFD54F;border-radius:22px;font-size:36px;line-height:1.2;font-weight:800;white-space:nowrap}
+#programa .pdate{color:#FFD54F;font-weight:900;flex:none}
+#programa .pevt{text-align:right;flex:none}
 /* seating */
 #seating .top{margin-bottom:20px}
 .st{font-size:66px;margin-bottom:16px}.ssub{font-size:38px;font-weight:600;color:#FFE94A;line-height:1.3;margin:-8px 0 20px;text-align:center;text-shadow:0 3px 0 #5B2C8A}
@@ -142,6 +147,8 @@ p{font-size:var(--f,44px);line-height:1.35;font-weight:500;margin-bottom:var(--g
 
 /* r1: five home buttons when vote is closed; [hidden] must win over .btn display */
 .btn[hidden]{display:none!important}
+/* After New Year: delete .temp-hidden and unhide #btn-vote (see syncVoteView in app.js). */
+.temp-hidden{display:none!important}
 .five .hero{margin:0 0 36px}.five .herobrain{height:320px}
 .five .btn{padding:38px 40px;margin-bottom:32px;font-size:54px}
 
