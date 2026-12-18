@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="color-scheme" content="dark">
-<meta name="app-version" content="nightdate"><title>Sevina 2.0 Quiz – киоск</title>
-<link rel="stylesheet" href="style.css?v=nightdate">
+<meta name="app-version" content="holiday26"><title>Sevina 2.0 Quiz – киоск</title>
+<link rel="stylesheet" href="style.css?v=holiday26">
 </head>
 <body>
 <div id="stage">
@@ -14,14 +14,16 @@
 <section id="home" class="screen home seven active" data-t="0">
   <div class="wrap">
     <div class="hero">
-      <img class="herobrain logo" src="assets/brain.png?v=nightdate" alt="">
+      <img class="herobrain logo" src="assets/brain.png?v=holiday26" alt="">
       <div class="htitle">Sevina 2.0 Quiz</div>
       <div class="hsub">Докосни бутон, за да научиш повече 👇</div>
     </div>
     <button class="btn" data-go="kakvo">🤔 Как протича куиз вечерта?</button>
     <button class="btn" data-go="pravila">📋 Правила и точкуване</button>
     <button class="btn" data-go="klasirane">🏆 Сезонно класиране</button>
-    <button class="btn" data-go="vote" id="btn-vote">🗳️ Гласувай за следващия тематичен куиз</button>
+    <!-- After New Year: remove temp-hidden and hidden from #btn-vote (see syncVoteView in app.js). -->
+    <button class="btn temp-hidden" data-go="vote" id="btn-vote" hidden>🗳️ Гласувай за следващия тематичен куиз</button>
+    <button class="btn" data-go="programa" id="btn-programa">🎄 Коледна почивка от демокрацията</button>
     <button class="btn" data-go="seating">🪑 Къде седи отборът ти?</button>
     <button class="btn" data-go="chastni">🎉 Частни събития</button>
     <button class="btn" data-go="zanas">👋 За нас</button>
@@ -32,7 +34,7 @@
   <div class="wrap">
     <div class="top">
       <button class="back" data-go="home">← Начало</button>
-      <div class="mini logo"><img src="assets/brain.png?v=nightdate" alt="">Sevina 2.0 Quiz</div>
+      <div class="mini logo"><img src="assets/brain.png?v=holiday26" alt="">Sevina 2.0 Quiz</div>
     </div>
     <h1>Как протича тази куиз вечер?</h1>
     <div class="card" id="kakvo-card" style="--f:41px;--g:16px"></div>
@@ -44,7 +46,7 @@
   <div class="wrap">
     <div class="top">
       <button class="back" data-go="home">← Начало</button>
-      <div class="mini logo"><img src="assets/brain.png?v=nightdate" alt="">Sevina 2.0 Quiz</div>
+      <div class="mini logo"><img src="assets/brain.png?v=holiday26" alt="">Sevina 2.0 Quiz</div>
     </div>
     <h1>Правила и точкуване</h1>
     <div class="card" style="--f:44px;--g:22px">
@@ -65,7 +67,7 @@
   <div class="wrap">
     <div class="top">
       <button class="back" id="sback" data-go="home">← Начало</button>
-      <div class="mini logo"><img src="assets/brain.png?v=nightdate" alt="">Sevina 2.0 Quiz</div>
+      <div class="mini logo"><img src="assets/brain.png?v=holiday26" alt="">Sevina 2.0 Quiz</div>
     </div>
     <h1 id="stand-title">Сезонно класиране</h1>
     <div id="stand-home">
@@ -103,7 +105,7 @@
   <div class="wrap">
     <div class="top">
       <button class="back" data-go="home">← Начало</button>
-      <div class="mini logo"><img src="assets/brain.png?v=nightdate" alt="">Sevina 2.0 Quiz</div>
+      <div class="mini logo"><img src="assets/brain.png?v=holiday26" alt="">Sevina 2.0 Quiz</div>
     </div>
     <h1 class="st">🪑 Къде седи отборът ти?</h1>
     <div class="ssub" id="ssub">Докоснете името на отбора си, за да видите къде седите</div>
@@ -123,7 +125,7 @@
   <div class="wrap">
     <div class="top">
       <button class="back" data-go="home">← Начало</button>
-      <div class="mini logo"><img src="assets/brain.png?v=nightdate" alt="">Sevina 2.0 Quiz</div>
+      <div class="mini logo"><img src="assets/brain.png?v=holiday26" alt="">Sevina 2.0 Quiz</div>
     </div>
     <h1>🎉 Частни събития в Sevina</h1>
     <div class="card" style="--f:38px;--g:16px">
@@ -145,7 +147,7 @@
   <div class="wrap">
     <div class="top">
       <button class="back" data-go="home">← Начало</button>
-      <div class="mini logo"><img src="assets/brain.png?v=nightdate" alt="">Sevina 2.0 Quiz</div>
+      <div class="mini logo"><img src="assets/brain.png?v=holiday26" alt="">Sevina 2.0 Quiz</div>
     </div>
     <h1>👋 За нас</h1>
     <div class="card" style="--f:34px;--g:14px">
@@ -160,11 +162,31 @@
   </div>
 </section>
 
+<section id="programa" class="screen" data-t="90">
+  <div class="wrap">
+    <div class="top">
+      <button class="back" data-go="home">← Начало</button>
+      <div class="mini logo"><img src="assets/brain.png?v=holiday26" alt="">Sevina 2.0 Quiz</div>
+    </div>
+    <h1>🎄 Коледна почивка<br>от демокрацията</h1>
+    <div class="card" style="--f:42px;--g:20px">
+      <p class="lead">Тази седмица гласуването излиза в коледна отпуска, защото празничната програма вече е готова! Очакват ви пет поредни вечери игри в Sevina:</p>
+      <p class="prow"><span class="pdate">26 декември</span><span class="pevt">🧠 Куиз обща култура</span></p>
+      <p class="prow"><span class="pdate">27 декември</span><span class="pevt">🗡️ Нощта на предателите</span></p>
+      <p class="prow"><span class="pdate">28 декември</span><span class="pevt">📝 Турнир по листчета</span></p>
+      <p class="prow"><span class="pdate">29 декември</span><span class="pevt">🕵️ Куиз „Под прикритие“</span></p>
+      <p class="prow"><span class="pdate">30 декември</span><span class="pevt">🃏 Турнир по белот</span></p>
+      <p class="cta">Запазете си място навреме и празнувайте с нас!</p>
+    </div>
+    <div class="foot"><div class="bar"><i></i></div><span class="cd">Връщане към началото след <b class="n"></b> сек. без докосване</span></div>
+  </div>
+</section>
+
 <section id="vote" class="screen" data-t="60">
   <div class="wrap vscroll">
     <div class="top">
       <button class="back" data-go="home">← Начало</button>
-      <div class="mini logo"><img src="assets/brain.png?v=nightdate" alt="">Sevina 2.0 Quiz</div>
+      <div class="mini logo"><img src="assets/brain.png?v=holiday26" alt="">Sevina 2.0 Quiz</div>
     </div>
     <h1 class="vt">🗳️ Ти избираш темата!</h1>
     <p class="vsub">Гласувай за темата на следващата тематична куиз вечер в петък.</p>
@@ -209,7 +231,7 @@
 <section id="thanks" class="screen" data-t="15">
   <div class="wrap">
     <div class="tbox">
-      <img class="herobrain" src="assets/brain.png?v=nightdate" alt="">
+      <img class="herobrain" src="assets/brain.png?v=holiday26" alt="">
       <div class="t1">✅ Благодарим!</div>
       <div class="t2">Гласът ти е записан.</div>
       <div class="tally">
@@ -236,10 +258,10 @@
 <div id="toast"></div>
 </div>
 
-<script src="config.js?v=nightdate"></script>
-<script src="seating.js?v=nightdate"></script>
-<script src="app.js?v=nightdate"></script>
-<script>(function(){window.APP_VERSION="nightdate";
+<script src="config.js?v=holiday26"></script>
+<script src="seating.js?v=holiday26"></script>
+<script src="app.js?v=holiday26"></script>
+<script>(function(){window.APP_VERSION="holiday26";
 if(!("serviceWorker" in navigator))return;
 var hadController=!!navigator.serviceWorker.controller,pending=false;
 function doReload(){var k=window.__kiosk;

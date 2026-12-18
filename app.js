@@ -140,7 +140,8 @@ fillKakvo();
 
 function syncVoteView(){
   var on=voteOpen(), btn=$("#btn-vote"), home=$("#home"), form=$("#vform"), closed=$("#vclosed"), vote=$("#vote");
-  if(btn) btn.hidden=false;
+  // After New Year: remove class temp-hidden and hidden from #btn-vote, delete .temp-hidden in style.css, and restore the next line to `if(btn) btn.hidden=false;`
+  if(btn) btn.hidden=true;
   if(home){home.classList.add("six");home.classList.remove("five")}
   if(vote) vote.classList.toggle("closed",!on);
   if(form) form.hidden=!on;

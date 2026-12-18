@@ -1,7 +1,7 @@
-/* Sevina kiosk service worker – version nightdate (staged 04.12.2026, based on 307787b8c2) */
-var VERSION = "nightdate";
+/* Sevina kiosk service worker – version holiday26 (staged 18.12.2026, based on 307787b8c2) */
+var VERSION = "holiday26";
 var CACHE = "sevina-kiosk-" + VERSION;
-var PRECACHE = ["./", "style.css?v=nightdate", "config.js?v=nightdate", "seating.js?v=nightdate", "app.js?v=nightdate", "map-v19.svg?v=nightdate", "assets/bg-corners-portrait.jpg?v=nightdate", "assets/brain.png?v=nightdate", "assets/title-portrait.jpg?v=nightdate", "fonts/LobsterTwo-Bold.ttf?v=nightdate", "fonts/NotoColorEmoji-subset.ttf?v=nightdate", "fonts/Rubik.ttf?v=nightdate"];
+var PRECACHE = ["./", "style.css?v=holiday26", "config.js?v=holiday26", "seating.js?v=holiday26", "app.js?v=holiday26", "map-v19.svg?v=holiday26", "assets/bg-corners-portrait.jpg?v=holiday26", "assets/brain.png?v=holiday26", "assets/title-portrait.jpg?v=holiday26", "fonts/LobsterTwo-Bold.ttf?v=holiday26", "fonts/NotoColorEmoji-subset.ttf?v=holiday26", "fonts/Rubik.ttf?v=holiday26"];
 var NAV_TIMEOUT_MS = 6000;
 
 self.addEventListener("install", function (e) {
